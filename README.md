@@ -1,17 +1,27 @@
-# silva
+# Silva
 
-A new Flutter project.
+Мобильное приложение для умной теплицы. Silva помогает новичкам учиться выращивать растения на практике: показывает данные теплицы, управляет устройствами и содержит справочник растений (Plant Wiki).
 
-## Getting Started
+Стек: Flutter + Firebase (Authentication, Cloud Firestore).
 
-This project is a starting point for a Flutter application.
+## Команда
+- Karina: разработка Plant Wiki, UI/UX дизайн
+- Aidana: мобильное приложение
+- Albina: backend (Firebase)
+- Amina: симулятор и автоматика
 
-A few resources to get you started if this is your first Flutter project:
+## Структура проекта
+- `lib/main.dart`: запуск приложения и подключение Firebase
+- `lib/data/`: слой данных, единственное место с кодом Firebase
+- `lib/screens/`: экраны приложения
+- `lib/models/`, `lib/widgets/`, `lib/theme.dart`: модели, общие виджеты, стиль
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Как запустить
+1. Установить Flutter и Android Studio, `flutter doctor` без ошибок.
+2. Скачать проект и выполнить `flutter pub get`.
+3. Создать свой проект в Firebase, включить Firestore и Authentication, выполнить `flutterfire configure`.
+4. Запустить `flutter run`.
+5. В приложении: Настройки, затем «Заполнить тестовыми данными».
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Ключи
+Файлы `lib/firebase_options.dart`, `android/app/google-services.json` и `firebase.json` в репозиторий не добавляются (они в `.gitignore`). Каждый участник создаёт их у себя командой `flutterfire configure`.
