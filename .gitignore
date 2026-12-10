@@ -47,7 +47,12 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
+.env
 lib/firebase_options.dart
 android/app/google-services.json
 firebase.json
 .firebaserc
+
+# Local docs and screenshots
+*.pdf
+*.png
