@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/auth_service.dart';
 import '../theme.dart';
-import 'app_shell.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -21,9 +19,6 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _error;
   bool _busy = false;
 
-  void _openApp() => Navigator.of(context)
-      .pushReplacement(MaterialPageRoute(builder: (_) => const AppShell()));
-
   void _switchMode(bool register) {
     if (_busy || _isRegister == register) return;
     setState(() {
@@ -37,11 +32,11 @@ class _LoginScreenState extends State<LoginScreen> {
     final email = _email.text.trim();
     final password = _password.text;
 
-    if (_isRegister && name.isEmpty) {
-      setState(() => _error = 'Введите имя пользователя');
+    if ((_isRegister && name.isEmpty) || email.isEmpty || password.isEmpty) {
+      setState(() => _error = 'Заполните все поля');
       return;
     }
-    if (email.isEmpty || !email.contains('@')) {
+    if (!email.contains('@')) {
       setState(() => _error = 'Введите корректный email');
       return;
     }
@@ -57,11 +52,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       if (_isRegister) {
-        final res = await _auth.signUp(email, password, name: name);
+        final signedIn = await _auth.signUp(email, password, name);
         if (!mounted) return;
-        if (res.session != null) {
-          _openApp();
-        } else {
+        if (!signedIn) {
           setState(() {
             _isRegister = false;
             _error = 'Аккаунт создан. Подтвердите email и выполните вход.';
@@ -69,31 +62,16 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       } else {
         await _auth.signIn(email, password);
-        if (mounted) _openApp();
       }
-    } on AuthException catch (e) {
+    } on AppAuthException catch (e) {
       if (!mounted) return;
-      setState(() => _error = _mapAuthError(e.message));
+      setState(() => _error = e.message);
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = 'Не удалось выполнить операцию. Попробуйте снова.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  String _mapAuthError(String msg) {
-    final lower = msg.toLowerCase();
-    if (lower.contains('invalid login credentials')) {
-      return 'Неверный логин или пароль';
-    }
-    if (lower.contains('already registered')) {
-      return 'Пользователь с таким email уже зарегистрирован';
-    }
-    if (lower.contains('email not confirmed')) {
-      return 'Подтвердите email перед входом';
-    }
-    return msg;
   }
 
   @override

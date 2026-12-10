@@ -4,7 +4,6 @@ import '../data/seed_service.dart';
 import '../data/settings_repo.dart';
 import '../models/thresholds.dart';
 import '../widgets/common.dart';
-import 'login_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -96,8 +95,7 @@ class SettingsScreen extends StatelessWidget {
                 onPressed: () async {
                   await AuthService().signOut();
                   if (context.mounted) {
-                    Navigator.of(context).pushAndRemoveUntil(
-                        MaterialPageRoute(builder: (_) => const LoginScreen()), (_) => false);
+                    Navigator.of(context).popUntil((route) => route.isFirst);
                   }
                 },
                 child: const Text('Выйти из аккаунта'),
