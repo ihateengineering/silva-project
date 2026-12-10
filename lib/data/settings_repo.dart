@@ -50,6 +50,7 @@ class SettingsRepo {
   }
 
   Map<String, dynamic> _mapSettings(Map<String, dynamic> row) => {
+        'isAutoMode': row['is_auto_mode'] == true,
         'cropId': row['crop_id'],
         'stage': row['stage'],
         'thresholds': row['thresholds'],

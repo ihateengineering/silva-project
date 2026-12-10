@@ -30,7 +30,7 @@ create table if not exists public.devices (
   greenhouse_id uuid not null references public.greenhouses(id) on delete cascade,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   device_key text not null check (device_key in ('irrigation', 'ventilation', 'light')),
-  state boolean not null default false,
+  is_on boolean not null default false,
   mode text not null default 'manual' check (mode in ('manual', 'auto')),
   updated_at timestamptz not null default now(),
   unique (greenhouse_id, device_key)
@@ -51,11 +51,12 @@ create table if not exists public.readings_history (
 create index if not exists idx_readings_history_greenhouse_time
   on public.readings_history (greenhouse_id, recorded_at desc);
 
--- 5. Настройки теплицы (культура, стадия, пороги, расписание, единицы)
+-- 5. Настройки теплицы (режим, культура, стадия, пороги, расписание, единицы)
 create table if not exists public.settings (
   id uuid primary key default gen_random_uuid(),
   greenhouse_id uuid not null references public.greenhouses(id) on delete cascade,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  is_auto_mode boolean not null default false,
   crop_id text not null default 'tomato',
   stage text not null default 'flowering',
   thresholds jsonb not null default '{}'::jsonb,
