@@ -1,13 +1,22 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Вход и выход. Экраны не обращаются к FirebaseAuth напрямую.
+/// Вход, регистрация и выход. Экраны не обращаются к Supabase Auth напрямую.
 class AuthService {
-  final _auth = FirebaseAuth.instance;
+  GoTrueClient get _auth => Supabase.instance.client.auth;
 
   User? get currentUser => _auth.currentUser;
 
-  Future<void> signIn(String email, String password) =>
-      _auth.signInWithEmailAndPassword(email: email.trim(), password: password);
+  Future<AuthResponse> signIn(String email, String password) =>
+      _auth.signInWithPassword(email: email.trim(), password: password);
+
+  Future<AuthResponse> signUp(String email, String password, {String? name}) =>
+      _auth.signUp(
+        email: email.trim(),
+        password: password,
+        data: (name != null && name.trim().isNotEmpty)
+            ? {'name': name.trim()}
+            : null,
+      );
 
   Future<void> signOut() => _auth.signOut();
 }
