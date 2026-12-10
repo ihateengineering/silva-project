@@ -6,13 +6,13 @@ class WikiRepo {
   SupabaseClient get _client => Supabase.instance.client;
 
   Stream<List<Map<String, dynamic>>> watchCrops() =>
-      Stream.fromFuture(_fetchCrops());
+      Stream.fromFuture(_fetchCrops()).asBroadcastStream();
 
   Stream<Map<String, dynamic>?> watchCrop(String id) =>
-      Stream.fromFuture(_fetchCrop(id));
+      Stream.fromFuture(_fetchCrop(id)).asBroadcastStream();
 
   Stream<List<Map<String, dynamic>>> watchArticles(String category) =>
-      Stream.fromFuture(_fetchArticles(category));
+      Stream.fromFuture(_fetchArticles(category)).asBroadcastStream();
 
   Future<List<Map<String, dynamic>>> _fetchCrops() async {
     try {

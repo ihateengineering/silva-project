@@ -31,11 +31,31 @@ class _AppShellState extends State<AppShell> {
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Главная'),
-          NavigationDestination(icon: Icon(Icons.tune), label: 'Управление'),
-          NavigationDestination(icon: Icon(Icons.menu_book_outlined), label: 'Plant Wiki'),
-          NavigationDestination(icon: Icon(Icons.show_chart), label: 'История'),
-          NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Настройки'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home, color: Colors.white),
+            label: 'Главная',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.tune),
+            selectedIcon: Icon(Icons.tune, color: Colors.white),
+            label: 'Управление',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book, color: Colors.white),
+            label: 'Plant Wiki',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.show_chart),
+            selectedIcon: Icon(Icons.show_chart, color: Colors.white),
+            label: 'История',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings, color: Colors.white),
+            label: 'Настройки',
+          ),
         ],
       ),
     );

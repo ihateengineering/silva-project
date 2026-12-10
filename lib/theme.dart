@@ -28,9 +28,24 @@ ThemeData buildTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
     ),
-    navigationBarTheme: const NavigationBarThemeData(
+    navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.cream,
       indicatorColor: AppColors.forest,
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const IconThemeData(color: Colors.white);
+        }
+        return const IconThemeData(color: AppColors.forest);
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final isSelected = states.contains(WidgetState.selected);
+        return TextStyle(
+          fontSize: 11,
+          fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+          color: AppColors.forest,
+          overflow: TextOverflow.ellipsis,
+        );
+      }),
     ),
   );
 }

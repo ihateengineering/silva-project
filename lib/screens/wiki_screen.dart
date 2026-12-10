@@ -4,9 +4,22 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'crop_screen.dart';
 
-class WikiScreen extends StatelessWidget {
+class WikiScreen extends StatefulWidget {
   const WikiScreen({super.key});
-  static final _repo = WikiRepo();
+
+  @override
+  State<WikiScreen> createState() => _WikiScreenState();
+}
+
+class _WikiScreenState extends State<WikiScreen> {
+  final _repo = WikiRepo();
+  late final Stream<List<Map<String, dynamic>>> _cropsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _cropsStream = _repo.watchCrops();
+  }
 
   static const _categories = [
     ('plants', 'Растения', 'Сорта и условия выращивания'),
@@ -44,7 +57,7 @@ class WikiScreen extends StatelessWidget {
                   color: AppColors.forest, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           StreamBuilder<List<Map<String, dynamic>>>(
-            stream: _repo.watchCrops(),
+            stream: _cropsStream,
             builder: (context, snap) {
               if (snap.hasError) return ErrorBox(snap.error!);
               if (!snap.hasData) return const Padding(padding: EdgeInsets.all(16), child: Loader());
