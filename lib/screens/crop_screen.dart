@@ -42,7 +42,13 @@ class _CropScreenState extends State<CropScreen> {
                   segments: [
                     for (final s in available)
                       ButtonSegment(
-                          value: s, label: Text('${(stages[s] as Map)['label']}')),
+                        value: s,
+                        label: Text(
+                          '${(stages[s] as Map)['label']}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                   ],
                   selected: {_stage},
                   onSelectionChanged: (s) => setState(() => _stage = s.first),
@@ -61,10 +67,17 @@ class _CropScreenState extends State<CropScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(paramLabels[p]!),
+                              Expanded(
+                                child: Text(
+                                  paramLabels[p]!,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
                               Text(
-                                  '${(th[p] as Map)['min']}–${(th[p] as Map)['max']} ${paramUnits[p]}',
-                                  style: const TextStyle(fontWeight: FontWeight.bold)),
+                                '${(th[p] as Map)['min']}–${(th[p] as Map)['max']} ${paramUnits[p]}',
+                                style: const TextStyle(fontWeight: FontWeight.bold),
+                              ),
                             ],
                           ),
                         ),

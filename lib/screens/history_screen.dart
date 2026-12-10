@@ -93,10 +93,15 @@ class _Row extends StatelessWidget {
       final v = r[p];
       final bad = v is num && th.isOutside(p, v);
       return Expanded(
-        child: Text('$short ${v ?? '—'}',
-            style: TextStyle(
-                color: bad ? AppColors.amber : null,
-                fontWeight: bad ? FontWeight.bold : null)),
+        child: Text(
+          '$short ${v ?? '—'}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            color: bad ? AppColors.amber : null,
+            fontWeight: bad ? FontWeight.bold : null,
+          ),
+        ),
       );
     }
 
@@ -106,7 +111,10 @@ class _Row extends StatelessWidget {
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
       child: Row(
         children: [
-          SizedBox(width: 90, child: Text(label)),
+          SizedBox(
+            width: 88,
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
           cell('airTemp', 'T'),
           cell('airHumidity', 'В'),
           cell('soilMoisture', 'П'),

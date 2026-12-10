@@ -48,7 +48,13 @@ class SettingsScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(paramLabels[p]!),
+                              Expanded(
+                                child: Text(
+                                  paramLabels[p]!,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
                               Text('${th.ranges[p]!.min}–${th.ranges[p]!.max} ${paramUnits[p]}'),
                             ],
                           ),
