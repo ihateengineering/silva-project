@@ -56,3 +56,5 @@ firebase.json
 # Local docs and screenshots
 *.pdf
 *.png
+
+simulator/.env
