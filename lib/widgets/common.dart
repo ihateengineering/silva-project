@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 import '../screens/alerts_screen.dart';
 
@@ -64,9 +63,8 @@ class EmptyBox extends StatelessWidget {
 
 String two(int n) => n.toString().padLeft(2, '0');
 
-String updatedText(dynamic ts) {
-  if (ts is! Timestamp) return 'нет данных об обновлении';
-  final d = ts.toDate();
+String updatedText(DateTime? d) {
+  if (d == null) return 'нет данных об обновлении';
   final diff = DateTime.now().difference(d);
   final ago = diff.inMinutes < 1
       ? 'только что'

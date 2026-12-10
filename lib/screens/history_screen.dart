@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/readings_repo.dart';
 import '../data/settings_repo.dart';
@@ -88,7 +87,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ts = r['timestamp'];
-    final d = ts is Timestamp ? ts.toDate() : DateTime.now();
+    final d = ts is DateTime ? ts : DateTime.now();
     final label = '${two(d.day)}.${two(d.month)} ${two(d.hour)}:${two(d.minute)}';
     Widget cell(String p, String short) {
       final v = r[p];

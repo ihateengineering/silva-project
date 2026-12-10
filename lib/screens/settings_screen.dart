@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/auth_service.dart';
-import '../data/seed_service.dart';
 import '../data/settings_repo.dart';
 import '../models/thresholds.dart';
 import '../widgets/common.dart';
@@ -8,33 +7,6 @@ import '../widgets/common.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
   static final _repo = SettingsRepo();
-
-  Future<void> _seed(BuildContext context) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Заполнить базу?'),
-        content: const Text(
-            'Тестовые данные перезапишут readings, devices, settings, history, crops и articles.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Отмена')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Заполнить')),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    try {
-      await SeedService().run();
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Тестовые данные записаны')));
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Ошибка: $e')));
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,11 +58,6 @@ class SettingsScreen extends StatelessWidget {
               ),
               const Text('Редактирование порогов будет на неделе 5.'),
               const SizedBox(height: 16),
-              OutlinedButton(
-                onPressed: () => _seed(context),
-                child: const Text('Заполнить тестовыми данными'),
-              ),
-              const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: () async {
                   await AuthService().signOut();
